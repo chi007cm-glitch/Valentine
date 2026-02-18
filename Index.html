@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Be My Valentine 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            position: relative;
+            height: 120px;
+        }
+
+        button {
+            font-size: 18px;
+            padding: 14px 32px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        #yesBtn {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            position: absolute;
+            background: #ddd;
+            color: #333;
+            left: 180px;
+            top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Celebration Sound -->
+    <audio id="celebrationSound">
+        <source src="https://www.soundjay.com/human/sounds/applause-8.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card">
+        <h1>Will you be my Valentine? 💕</h1>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+            <button id="noBtn">No 💔</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const sound = document.getElementById("celebrationSound");
+
+        function moveNoButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + "px";
+            noBtn.style.top = randomY + "px";
+        }
+
+        // Desktop
+        noBtn.addEventListener("mouseover", moveNoButton);
+
+        // Mobile (impossible to tap)
+        noBtn.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function yesClicked() {
+            sound.play();
+
+            document.body.innerHTML = `
+                <div style="
+                    height:100vh;
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+                    font-family:'Segoe UI', sans-serif;
+                    text-align:center;">
+                    <h1 style="color:#ff4d6d; font-size:40px;">
+                        YAY!!! 💖🥰<br>
+                        Best Valentine Ever 💕
+                    </h1>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
